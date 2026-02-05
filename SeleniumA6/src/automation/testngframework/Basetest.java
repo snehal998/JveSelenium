@@ -1,0 +1,57 @@
+package automation.testngframework;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
+
+import automation.genericUtilities.Flib;
+
+public class Basetest {
+
+	public static WebDriver driver;
+
+	@BeforeClass
+	public void browserSetUP() {
+		
+		String browserVlue = Flib.getPropertyValue("browser");
+		String url = Flib.getPropertyValue("url");
+		
+		if(browserVlue.equalsIgnoreCase("chrome")) {
+			driver=new ChromeDriver();
+		}
+		
+		else if(browserVlue.equalsIgnoreCase("firefox")) {
+			driver=new FirefoxDriver();
+		}
+		else {
+		
+			driver=new EdgeDriver();
+		}
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.get(url);
+	}
+	@BeforeMethod
+	public void login() {
+		String email= Flib.getPropertyValue("email");
+		String password= Flib.getPropertyValue("password");
+		
+		driver.findElement(By.linkText("Log in")).click();
+		driver.findElement(By.id("Email")).sendKeys(email);
+		driver.findElement(By.id("Password")).sendKeys(password);
+		driver.findElement(By.xpath("//input[@value='Log in']")).click();
+
+	}
+
+	@AfterClass
+	public void browserTeardown() {
+		driver.quit();
+	}
+}

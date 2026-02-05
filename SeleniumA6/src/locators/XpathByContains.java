@@ -1,0 +1,22 @@
+package locators;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class XpathByContains {
+
+	public static void main(String[] args) {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://www.amazon.in/");
+        driver.findElement(By.xpath("//button[text()='Continue shopping']")).click();
+        driver.findElement(By.id("twotabsearchtextbox")).sendKeys("shoes for man");
+        driver.findElement(By.id("nav-search-submit-button")).click();
+        //--> //span[contains(text(),"Men THUNDER-07")] here we write in double qote so compiler will confused so thats why we write 
+        //in single quote but when we serch or locate then give double quote //span[contains(text(),"Men THUNDER-07")]
+       driver.findElement(By.xpath("//span[contains(text(),'Men THUNDER-07')]")).click();
+	}
+
+}
+
+// if in text single quote present like Me'ns then give double qoute dont give single qoute in that text  here im give single qote in that text {'Men THUNDER-07'} coz there no double qoute present
