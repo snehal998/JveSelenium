@@ -5,23 +5,29 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
-public class CompletedPage {
 
+
+public class CompletedPage 
+
+{
 	//Declaration
-	@FindBy(xpath="//strong[text()='Your order has been súccessfully processed']")
+	@FindBy(xpath ="//strong[text()='Your order has been successfully processed!']")
+	private WebElement orderPlacedMsg;
 
-	private WebElement orderplacedMsg;
+	
 
 	//Initialization
 	public CompletedPage(WebDriver driver)
+
 	{
-
-		 PageFactory.initElements(driver, this);
-
+		PageFactory.initElements(driver,this);
 	}
 
+	
+
 	//Utilization
-	public WebElement getörderplacedMsg() {
-	return orderplacedMsg;
-  }
+	public WebElement getOrderPlacedMsg()
+	{
+		return orderPlacedMsg;
+	}
 }

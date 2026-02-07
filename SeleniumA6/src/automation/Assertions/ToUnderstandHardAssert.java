@@ -22,6 +22,6 @@ public class ToUnderstandHardAssert {
 		
 		Assert.assertEquals(driver.getTitle(), expectedWelcomepageTitle, "Welcome page is not displayed");
 		
-		driver.findElement(By.)
+		//driver.findElement(By.)
 	}
 }
